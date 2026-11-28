@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- A stop's card in a line's window: TalkBack's action "Време на
-         пътуване от тази спирка" (StopOnRouteAdapter). -->
-    <item name="action_travel_time_from" type="id"/>
-</resources>

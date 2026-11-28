@@ -1518,32 +1518,24 @@ app/src/main/java/bg/sofia/transit/ui/lines/ScheduleViewModel.kt: error: unresol
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: 'getItemCount' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: 'onBindViewHolder' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: 'onCreateViewHolder' overrides nothing
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: 'onInitializeAccessibilityNodeInfo' overrides nothing
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: 'performAccessibilityAction' overrides nothing
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: AccessibilityDelegateCompat
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: AccessibilityNodeInfoCompat
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: AccessibilityNodeInfoCompat
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: Bundle
+app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
+app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: ItemStopOnRouteBinding
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: ItemStopOnRouteBinding
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: LayoutInflater
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: R
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: R
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: R
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: RecyclerView
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: RecyclerView
+app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: ViewCompat
+app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: ViewCompat
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: ViewGroup
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: android
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: android
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: android
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: android
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: androidx
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: bindingAdapterPosition
@@ -1552,8 +1544,6 @@ app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unreso
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: notifyItemRangeChanged
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: notifyItemRangeInserted
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: notifyItemRangeRemoved
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: onInitializeAccessibilityNodeInfo
-app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: unresolved reference: performAccessibilityAction
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/lines/StopOnRouteAdapter.kt: error: variable expected
