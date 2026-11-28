@@ -13,7 +13,8 @@ import com.google.android.material.tabs.TabLayout
  * of Material's TabLayoutMediator (the owner, 29 Nov 2026: with TalkBack's
  * two-finger swipe, a tab was said twice, the first time cut short). The
  * mediator marked the tab reached as the page was still being dragged, past
- * its half — a view selected tells TalkBack — and again as it settled. Here
+ * its half — a view selected tells TalkBack — and again at each crossing
+ * of the half, dragged back. Here
  * the tab is marked once, when the page is decided (onPageSelected: the
  * gesture ended); a tab chosen shows its page at once, without the pages
  * sliding.
