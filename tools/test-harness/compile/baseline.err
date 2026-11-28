@@ -550,6 +550,7 @@ app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: suspen
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: suspend function 'stopCode' should be called only from a coroutine or another suspend function
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: this is an internal kotlinx.coroutines API that should not be used from outside of kotlinx.coroutines. No compatibility guarantees are provided. It is recommended to report your use-case of internal API to kotlinx.coroutines issue tracker, so stable API could be provided instead
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: type mismatch: inferred type is ([Error type: Cannot infer a lambda parameter type]) -> Unit but FlowCollector<RouteStopsState> was expected
+app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: AccessibilityNodeInfo
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: AdapterView
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: AdapterView
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: AdapterView
@@ -581,6 +582,7 @@ app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unreso
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: android
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: android
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: android
+app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: android
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: androidx
@@ -592,6 +594,7 @@ app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unreso
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: context
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: dagger
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: databinding
+app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: isResumed
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: onDestroyView
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: onViewCreated
 app/src/main/java/bg/sofia/transit/ui/board/RouteStopsFragment.kt: error: unresolved reference: requireArguments
@@ -637,8 +640,12 @@ app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onCrea
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onOptionsItemSelected' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onPrepareOptionsMenu' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onSupportNavigateUp' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onTabReselected' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onTabSelected' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onTabUnselected' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: AccessibilityNodeInfo
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: ActivityStopBoardBinding
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: ActivityStopBoardBinding
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: AndroidEntryPoint
@@ -662,9 +669,16 @@ app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresol
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: R
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: R
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: R
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: TabLayout
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: TabLayoutMediator
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: Toast
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: Toast
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: View
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: android
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: android
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: android
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: android
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: android
@@ -679,6 +693,7 @@ app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresol
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: finish
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: finish
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: google
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: google
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: inject
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: intent
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: intent
@@ -688,6 +703,7 @@ app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresol
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: intent
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: intent
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: invalidateOptionsMenu
+app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: isFinishing
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: it
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: it
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: layoutInflater

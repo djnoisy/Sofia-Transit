@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.core.os.bundleOf
@@ -27,7 +28,8 @@ import kotlinx.coroutines.launch
  * (RouteStopsViewModel) — the count of its stops, the stops
  * (StopOnRouteAdapter) with their travel time from the stop chosen to count
  * from: the first, or, from a board, the board's stop — at the top of the
- * list, TalkBack's focus not moved (the owner, 27 Nov 2026).
+ * list, TalkBack's focus not moved there (the owner, 27 Nov 2026), but on
+ * the direction, on opening (28 Nov 2026).
  *
  * A stop opens its window: from Линии on its timetable of this line and
  * direction (the owner, 26 Nov 2026), from a board on its board (24 Nov 2026).
@@ -41,6 +43,8 @@ class RouteStopsFragment : Fragment() {
         private const val ARG_BOARD_HEADSIGN = "boardHeadsign"
         private const val ARG_BOARD_TRIP_ID = "boardTripId"
         private const val ARG_BOARD_STOP_ID = "boardStopId"
+        /** After the window's opening, for TalkBack's own first focus to have come and gone. */
+        private const val FOCUS_DELAY_MS = 500L
 
         /**
          * The stops of [routeId]; from a board's row, its direction
@@ -75,6 +79,9 @@ class RouteStopsFragment : Fragment() {
     /** A view made anew (a rotation): the list keeps its own place — not brought to the start stop again. */
     private var restored = false
 
+    /** The window just opened: TalkBack's focus to the direction, once its list is there. */
+    private var focusDirection = false
+
     override fun onViewCreated(view: View, saved: Bundle?) {
         super.onViewCreated(view, saved)
         listed = null
@@ -82,6 +89,7 @@ class RouteStopsFragment : Fragment() {
         // Only with stops shown before: else the list's place was used up
         // on an empty layout, and the start stop is to be brought up still.
         restored = saved != null && vm.state.value.stops != null
+        focusDirection = saved == null
 
         adapter = StopOnRouteAdapter(onOpen = { stop -> openStop(stop) }, onStart = { pos -> vm.startAt(pos) })
         binding.rvStops.layoutManager = LinearLayoutManager(requireContext())
@@ -146,6 +154,15 @@ class RouteStopsFragment : Fragment() {
             setDropDownViewResource(R.layout.item_spinner_dropdown)
         }
         spinner.setSelection(state.selected, false)
+        // On opening, TalkBack's focus to the direction (the owner, 28 Nov
+        // 2026) — after the window's own first focus, its title read.
+        if (focusDirection) {
+            focusDirection = false
+            spinner.postDelayed({
+                if (isResumed) _binding?.spinnerDirection?.performAccessibilityAction(
+                    AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+            }, FOCUS_DELAY_MS)
+        }
         // Set after the selection: the callback the Spinner then makes for it
         // is of the direction shown, not a choice.
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {

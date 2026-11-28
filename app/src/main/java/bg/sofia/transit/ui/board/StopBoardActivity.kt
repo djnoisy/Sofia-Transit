@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -18,6 +20,7 @@ import bg.sofia.transit.util.FavoriteStop
 import bg.sofia.transit.util.FavoriteStops
 import bg.sofia.transit.util.FileLogger
 import bg.sofia.transit.util.ThemeMode
+import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -28,7 +31,8 @@ import javax.inject.Inject
  * navigation bar; in the top bar the back arrow, the title, "Обнови" while
  * the board is shown (StopArrivalsFragment's) and the favourites, and under
  * them, on the bar's background, the stop's name and code — part of the
- * title, said before the tabs (the owner, 26 Nov 2026). Two tabs, each framed, the
+ * title, said before the tabs (the owner, 26 Nov 2026), TalkBack's focus on
+ * it on opening, on a tab's name when another is chosen (28 Nov 2026). Two tabs, each framed, the
  * selected one filled (bg_stop_tab): "Табло с пристигания" — the arrivals,
  * the virtual board of before (StopArrivalsFragment) — and "Разписания" —
  * the timetable of any line calling there, chosen from a drop-down list
@@ -70,6 +74,21 @@ class StopBoardActivity : AppCompatActivity() {
         // Opened on the tab asked for; on recreation, ViewPager2 keeps its own.
         if (savedInstanceState == null) {
             binding.viewPager.setCurrentItem(intent.getIntExtra(EXTRA_PAGE, PAGE_BOARD), false)
+            // On opening, TalkBack's focus to the stop's name (the owner,
+            // 28 Nov 2026) — after the window's own first focus. Not on
+            // coming back to the window.
+            focusLater(binding.tvStopName)
+        }
+        // Another tab chosen: the focus to its name (the owner, 28 Nov 2026) —
+        // its page shown and the top bar's actions changed meanwhile. Heard
+        // from after the first layout: the tab the window opens on, selected
+        // then, is not one chosen (the focus is the stop's name's then).
+        binding.tabLayout.post {
+            binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+                override fun onTabSelected(tab: TabLayout.Tab) = focusLater(tab.view)
+                override fun onTabUnselected(tab: TabLayout.Tab) {}
+                override fun onTabReselected(tab: TabLayout.Tab) {}
+            })
         }
     }
 
@@ -80,6 +99,13 @@ class StopBoardActivity : AppCompatActivity() {
             if (position == PAGE_BOARD) StopArrivalsFragment.newInstance(stopId, stopCode)
             else ScheduleFragment.newInstance(stopId,
                 intent.getStringExtra(EXTRA_ROUTE_ID), intent.getStringExtra(EXTRA_HEADSIGN))
+    }
+
+    /** TalkBack's focus to [view], a little later: the window's own first focus, or a tab's page, come and gone. */
+    private fun focusLater(view: View) {
+        view.postDelayed({
+            if (!isFinishing) view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+        }, FOCUS_DELAY_MS)
     }
 
     // The favourites, on both tabs (the board's "Обнови" is its own, StopArrivalsFragment).
@@ -126,6 +152,7 @@ class StopBoardActivity : AppCompatActivity() {
         private const val TITLE = "Спирка"
         private const val PAGE_BOARD = 0
         private const val PAGE_TIMETABLE = 1
+        private const val FOCUS_DELAY_MS = 500L
         private const val EXTRA_STOP_ID = "stopId"
         private const val EXTRA_STOP_NAME = "stopName"
         private const val EXTRA_STOP_CODE = "stopCode"
