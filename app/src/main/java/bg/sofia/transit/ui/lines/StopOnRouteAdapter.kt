@@ -65,7 +65,8 @@ class StopOnRouteAdapter(
                 b.tvSequence.text = "${stop.stopSequence}."
                 b.tvStopName.text = stop.stopName
                 val isStart = pos == start
-                b.tvSequence.isSelected = isStart
+                // Activated, not selected: a view selected tells TalkBack (as the day chips).
+                b.tvSequence.isActivated = isStart
 
                 // Minutes of travel from the stop counted from: after it
                 // only; none at it and before it.

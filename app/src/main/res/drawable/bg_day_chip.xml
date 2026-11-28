@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The day shown: activated, not selected — a selected view tells TalkBack,
+     which moved its focus there (the owner, 28 Nov 2026); TalkBack hears it
+     "избрано" by the chip's delegate (ScheduleFragment). -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_selected="true"
+    <item android:state_activated="true"
         android:drawable="@drawable/bg_day_chip_selected"/>
     <item android:drawable="@drawable/bg_day_chip_normal"/>
 </selector>

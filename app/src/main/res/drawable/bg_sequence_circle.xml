@@ -3,7 +3,7 @@
      primary colour for the stop the travel times are counted from (the
      owner, 27 Nov 2026) — touched, it becomes that stop (StopOnRouteAdapter). -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_selected="true">
+    <item android:state_activated="true">
         <shape android:shape="oval">
             <solid android:color="?attr/colorPrimary"/>
             <stroke android:width="?attr/lineDividerWidth" android:color="?attr/colorPrimary"/>

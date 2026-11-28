@@ -18,6 +18,7 @@
             android:visibility="gone">
 
             <TextView android:id="@+id/tvEmpty"
+        android:screenReaderFocusable="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="13sp"
