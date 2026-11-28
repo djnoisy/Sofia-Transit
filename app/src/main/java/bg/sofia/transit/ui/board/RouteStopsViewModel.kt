@@ -57,10 +57,8 @@ class RouteStopsViewModel @Inject constructor(
     /**
      * Kept here, not by the fragment's saved state — a fragment that saves
      * nothing of its own gets none back after a rotation (fragment 1.6;
-     * review of 28 Nov 2026): whether TalkBack's focus was given to the
-     * direction on opening, and the stops last brought to their start stop.
+     * review of 28 Nov 2026): the stops last brought to their start stop.
      */
-    var directionFocused = false
     var broughtUp: List<StopWithSequence>? = null
 
     private var routeId = ""

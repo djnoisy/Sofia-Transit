@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.core.os.bundleOf
@@ -28,8 +27,8 @@ import kotlinx.coroutines.launch
  * (RouteStopsViewModel) — the count of its stops, the stops
  * (StopOnRouteAdapter) with their travel time from the stop chosen to count
  * from: the first, or, from a board, the board's stop — at the top of the
- * list, TalkBack's focus not moved there (the owner, 27 Nov 2026), but on
- * the direction, on opening (28 Nov 2026).
+ * list, TalkBack's focus not moved — nowhere: the screen reader keeps it
+ * (the owner, 27 and 28 Nov 2026).
  *
  * A stop opens its window: from Линии on its timetable of this line and
  * direction (the owner, 26 Nov 2026), from a board on its board (24 Nov 2026).
@@ -43,8 +42,6 @@ class RouteStopsFragment : Fragment() {
         private const val ARG_BOARD_HEADSIGN = "boardHeadsign"
         private const val ARG_BOARD_TRIP_ID = "boardTripId"
         private const val ARG_BOARD_STOP_ID = "boardStopId"
-        /** After the window's opening, for TalkBack's own first focus to have come and gone. */
-        private const val FOCUS_DELAY_MS = 500L
 
         /**
          * The stops of [routeId]; from a board's row, its direction
@@ -147,15 +144,6 @@ class RouteStopsFragment : Fragment() {
             setDropDownViewResource(R.layout.item_spinner_dropdown)
         }
         spinner.setSelection(state.selected, false)
-        // On opening, TalkBack's focus to the direction (the owner, 28 Nov
-        // 2026) — after the window's own first focus, its title read.
-        if (!vm.directionFocused) {
-            vm.directionFocused = true
-            spinner.postDelayed({
-                if (isResumed) _binding?.spinnerDirection?.performAccessibilityAction(
-                    AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
-            }, FOCUS_DELAY_MS)
-        }
         // Set after the selection: the callback the Spinner then makes for it
         // is of the direction shown, not a choice.
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {

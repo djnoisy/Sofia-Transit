@@ -129,9 +129,7 @@ class JourneyFragment : Fragment() {
 
         binding.btnClearSearch.setOnClickListener {
             binding.etSearch.setText("")
-            // Focus returns to the field so a screen-reader user is left
-            // somewhere sensible rather than on a button that just vanished.
-            binding.etSearch.requestFocus()
+            // No focus moved: the screen reader keeps it (the owner, 28 Nov 2026).
         }
 
         binding.etSearch.addTextChangedListener(object : android.text.TextWatcher {
@@ -149,13 +147,8 @@ class JourneyFragment : Fragment() {
         binding.btnChooseDestination.setOnClickListener { showDestinationPicker() }
         binding.btnClearDestination.setOnClickListener {
             vm.setDestination(null)
-            // No announceForAccessibility here. This button disappears the
-            // moment it is pressed, so the screen reader loses its focus
-            // anchor, jumps to the top of the screen, and that jump's own
-            // announcement cuts off any message we send. Moving focus onto
-            // the row that shows the result is both more reliable and more
-            // informative: the reader simply reads "Не е избрана".
-            moveAccessibilityFocusToDestination()
+            // No focus moved, nor anything announced: the screen reader keeps
+            // the focus (the owner, 28 Nov 2026).
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -376,28 +369,6 @@ class JourneyFragment : Fragment() {
     }
 
     /**
-     * Puts screen-reader focus on the alighting-stop row once it has been
-     * updated. Posted rather than called directly: the state change travels
-     * through the service and back, so the row still holds its old text at
-     * the moment the button is pressed.
-     */
-    private fun moveAccessibilityFocusToDestination() {
-        val v = _binding?.tvDestination ?: return
-        v.isFocusable = true
-        v.postDelayed({
-            _binding?.tvDestination?.let { d ->
-                // Into view first: in its card, in the scrolling panel, it
-                // may lie below the screen at a large font size.
-                d.requestRectangleOnScreen(android.graphics.Rect(0, 0, d.width, d.height), true)
-                d.performAccessibilityAction(
-                    android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS,
-                    null
-                )
-            }
-        }, 250)
-    }
-
-    /**
      * A nearby arrival already carries its direction, so tracking starts at
      * once. A search hit does not — the same line runs both ways — so the
      * direction is asked for first.
@@ -479,9 +450,6 @@ class JourneyFragment : Fragment() {
             .setTitle("Спирка за слизане")
             .setItems(names.toTypedArray()) { _, which ->
                 vm.setDestination(indices[which])
-                // Focus the row that now shows the chosen stop, so the reader
-                // states the outcome as part of normal navigation.
-                moveAccessibilityFocusToDestination()
             }
             .setNegativeButton("Отказ", null)
             .show()

@@ -65,10 +65,6 @@ class LinesFragment : Fragment() {
                 // away (survives in the shared VM), instead of always
                 // resetting to "all".
                 applyCurrentFilter()
-                // Only while shown: under a line's window the view stays, and
-                // routes sent again by an import would use up the line to
-                // come back to (review of 28 Nov 2026) — onResume then.
-                if (isResumed) restoreFocusToLastSelected()
             }
         }
 
@@ -98,10 +94,7 @@ class LinesFragment : Fragment() {
             vm.lineQuery = query
             applyCurrentFilter()
         }
-        binding.btnClearSearch.setOnClickListener {
-            binding.etSearch.text?.clear()
-            binding.etSearch.requestFocus()
-        }
+        binding.btnClearSearch.setOnClickListener { binding.etSearch.text?.clear() }
         // "Търсене" on the keyboard: it is put away, the lines found stay.
         binding.etSearch.setOnEditorActionListener { _, action, _ ->
             if (action == EditorInfo.IME_ACTION_SEARCH) { Keyboard.hide(binding.etSearch); true } else false
@@ -186,38 +179,10 @@ class LinesFragment : Fragment() {
         }
     }
 
-    /**
-     * After returning from a deeper screen, scrolls to and puts
-     * accessibility focus on the route the user last opened, so they
-     * continue from where they were instead of the top of the list.
-     * Consumes the stored id so it only happens once per return.
-     */
-    private fun restoreFocusToLastSelected() {
-        val targetId = vm.lastSelectedRouteId ?: return
-        vm.lastSelectedRouteId = null
-        val pos = adapter.positionOf(targetId)
-        if (pos < 0) return
-        binding.rvRoutes.post {
-            (binding.rvRoutes.layoutManager as? LinearLayoutManager)
-                ?.scrollToPositionWithOffset(pos, 0)
-            binding.rvRoutes.post {
-                binding.rvRoutes.findViewHolderForAdapterPosition(pos)
-                    ?.itemView
-                    ?.performAccessibilityAction(
-                        android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS,
-                        null
-                    )
-            }
-        }
-    }
-
     override fun onResume() {
         super.onResume()
         // The keyboard may have gone while the screen was away.
         Keyboard.again(binding.rvRoutes)
-        // Back from a line's window — a window over this one, the view kept —
-        // or the view made anew: TalkBack's focus on the line opened.
-        if (vm.groupedRoutes.value.isNotEmpty()) restoreFocusToLastSelected()
     }
 
     override fun onPause() {
@@ -230,11 +195,11 @@ class LinesFragment : Fragment() {
      * A line activated: its window, titled by it — "Автобус 111" — its
      * stops along a direction chosen in it (LineWindowActivity; the owner,
      * 27 Nov 2026: no screen of directions any more, no navigation bar).
-     * Back here, TalkBack's focus on it again (onResume).
+     * Back here, TalkBack's focus is the screen reader's own (the owner,
+     * 28 Nov 2026: no focus moved by the app).
      */
     private fun openDirections(route: Route) {
         Keyboard.hide(binding.etSearch)
-        vm.lastSelectedRouteId = route.routeId
         val kind = VehicleLabels.singular(route.routeType, route.routeId in vm.trolleyRouteIds.value)
         LineWindowActivity.open(requireContext(), route.routeId, route.routeShortName, "$kind ${route.routeShortName}")
     }

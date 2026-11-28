@@ -35,13 +35,11 @@ class LinesViewModel @Inject constructor(
 
     /**
      * UI state that must survive navigation away and back to the Lines
-     * screen: the active category filter and the last route the user
-     * opened. Kept here (shared, activity-scoped VM) because the
+     * screen: the active category filter. Kept here (shared, activity-scoped VM) because the
      * fragment's view is destroyed on forward navigation and local
      * fragment fields can't restore the screen reliably.
      */
     var currentFilter: TransportType? = null
-    var lastSelectedRouteId: String? = null
 
     /**
      * The number typed in the screen's search field (the owner, 26 Nov

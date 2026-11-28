@@ -71,10 +71,7 @@ class SearchTabFragment : Fragment() {
             binding.btnClearSearch.visibility = if (text.isNullOrEmpty()) View.GONE else View.VISIBLE
             vm.search(text?.toString().orEmpty())
         }
-        binding.btnClearSearch.setOnClickListener {
-            binding.etSearch.text?.clear()
-            binding.etSearch.requestFocus()
-        }
+        binding.btnClearSearch.setOnClickListener { binding.etSearch.text?.clear() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             vm.found.collect { found -> show(found) }
