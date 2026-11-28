@@ -1,10 +1,14 @@
 package bg.sofia.transit.ui.lines
 
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.recyclerview.widget.RecyclerView
+import bg.sofia.transit.R
 import bg.sofia.transit.data.db.dao.StopWithSequence
 import bg.sofia.transit.databinding.ItemStopOnRouteBinding
 import bg.sofia.transit.util.FileLogger
@@ -15,9 +19,9 @@ import bg.sofia.transit.util.FileLogger
  * 2026): its number filled, the stops after it with their minutes from it,
  * none before it, nor at it. Always one: the first stop, or the board's, on
  * opening. Another chosen by touching its number, or, for TalkBack, by the
- * card's action "Време на пътуване от тази спирка" — the card one element,
- * not two a stop (the owner chose so, to try). The rest of the card opens
- * the stop ([onOpen]).
+ * card's action "Време на пътуване от тази спирка" (on every card, by a
+ * delegate of the card's own) — the card one element, not two a stop (the
+ * owner chose so, to try). The rest of the card opens the stop ([onOpen]).
  */
 class StopOnRouteAdapter(
     private val onOpen: (StopWithSequence) -> Unit,
@@ -57,8 +61,31 @@ class StopOnRouteAdapter(
     }
 
     inner class VH(val b: ItemStopOnRouteBinding) : RecyclerView.ViewHolder(b.root) {
-        /** The id of the card's action for TalkBack, to remove before another bind. */
-        private var actionId = View.NO_ID
+        init {
+            // For TalkBack: the choice an action of the card, by a delegate
+            // of its own — set once, before the list's own (RecyclerView
+            // keeps it and calls it), which adds the action to the card and
+            // performs it. In №140 by ViewCompat.addAccessibilityAction, kept
+            // in a tag of the view: TalkBack offered no action (the owner,
+            // 28 Nov 2026).
+            ViewCompat.setAccessibilityDelegate(b.root, object : AccessibilityDelegateCompat() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    // On every stop, the one counted from too (nothing changes
+                    // then): the action always there, wherever looked for.
+                    info.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat(
+                        R.id.action_travel_time_from, ACTION_START))
+                }
+
+                override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
+                    if (action == R.id.action_travel_time_from) {
+                        onStart(bindingAdapterPosition)
+                        return true
+                    }
+                    return super.performAccessibilityAction(host, action, args)
+                }
+            })
+        }
 
         fun bind(stop: StopWithSequence, pos: Int) {
             try {
@@ -76,15 +103,8 @@ class StopOnRouteAdapter(
                 b.root.contentDescription = "Спирка ${stop.stopSequence}: ${stop.stopName}" +
                     (if (isStart) ", избрана" else "") + (mins?.let { if (it == 1) ", 1 минута" else ", $it минути" } ?: "")
                 b.root.setOnClickListener { onOpen(stop) }
+                // For TalkBack: the same choice, the card's action (init).
                 b.tvSequence.setOnClickListener { onStart(bindingAdapterPosition) }
-
-                // For TalkBack: the same choice, an action of the card — not on
-                // the stop counted from already.
-                if (actionId != View.NO_ID) ViewCompat.removeAccessibilityAction(b.root, actionId)
-                actionId = if (isStart) View.NO_ID else ViewCompat.addAccessibilityAction(b.root, ACTION_START) { _, _ ->
-                    onStart(bindingAdapterPosition)
-                    true
-                }
             } catch (e: Exception) {
                 FileLogger.e(TAG, "bind failed for ${stop.stopId}", e)
             }
