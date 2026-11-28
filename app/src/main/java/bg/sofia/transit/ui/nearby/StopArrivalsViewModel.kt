@@ -70,11 +70,16 @@ class StopArrivalsViewModel @Inject constructor(
         null
     }
 
+    private var loadJob: kotlinx.coroutines.Job? = null
+
     fun loadArrivals(stopId: String, stopCode: String? = null) {
         FileLogger.i(TAG, "loadArrivals called for stopId='$stopId' code='$stopCode'")
         _state.value = _state.value.copy(loading = true)
 
-        viewModelScope.launch {
+        // The last asked for counts: one still waiting (an import, a minute
+        // and more) dropped, not to put back older arrivals over newer.
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             try {
                 // Wait for any import in progress before reading.
                 //
@@ -106,6 +111,8 @@ class StopArrivalsViewModel @Inject constructor(
                     loading  = false,
                     loaded   = true
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 FileLogger.e(TAG, "Error loading arrivals: ${e.message}", e)
                 // Failed: the arrivals shown before, if any, kept; else said so.
