@@ -10,9 +10,7 @@ import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.os.bundleOf
-import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -171,15 +169,6 @@ class ScheduleFragment : Fragment() {
             chip.contentDescription =
                 DateHelper.chipContentDescription(day.date, day.isToday)
             chip.setOnClickListener { vm.selectDate(day.date) }
-            // The day shown is activated, not selected: a view selected tells
-            // TalkBack, which moved its focus to it each time the timetable
-            // was opened anew (the owner, 28 Nov 2026). Said "избрано" still.
-            ViewCompat.setAccessibilityDelegate(chip, object : AccessibilityDelegateCompat() {
-                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
-                    super.onInitializeAccessibilityNodeInfo(host, info)
-                    info.isSelected = host.isActivated
-                }
-            })
 
             // Distribute chips equally across the strip width.
             val lp = chip.layoutParams as LinearLayout.LayoutParams
@@ -197,8 +186,17 @@ class ScheduleFragment : Fragment() {
 
         // Reflect current selection on the chips — not cleared while the
         // timetable opens anew (no day yet): the same day is not marked again.
+        // The day shown is activated, not selected: a view selected tells
+        // TalkBack, which moved its focus to it each time the timetable was
+        // opened anew (the owner, 28 Nov 2026). "избрано" its state for
+        // TalkBack — said, when it changes, on the day TalkBack is on (a day
+        // tapped), and nowhere else; no focus moved (review of 28 Nov 2026).
         if (state.selectedDate.isNotEmpty()) chipViews.forEach { (date, chip) ->
-            chip.isActivated = (date == state.selectedDate)
+            val shown = date == state.selectedDate
+            if (chip.isActivated != shown) {
+                chip.isActivated = shown
+                ViewCompat.setStateDescription(chip, if (shown) "избрано" else null)
+            }
         }
 
         // Big header: full date of the selected day — no "вчера", "днес",

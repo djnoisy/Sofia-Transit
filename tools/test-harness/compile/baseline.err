@@ -1379,7 +1379,6 @@ app/src/main/java/bg/sofia/transit/ui/lines/ScheduleAdapter.kt: error: variable 
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleAdapter.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: 'onCreateView' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: 'onDestroyView' overrides nothing
-app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: 'onInitializeAccessibilityNodeInfo' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: 'onItemSelected' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: 'onNothingSelected' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: 'onPause' overrides nothing
@@ -1392,8 +1391,6 @@ app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: suspend 
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: suspend function 'collectLatest' should be called only from a coroutine or another suspend function
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: this is an internal kotlinx.coroutines API that should not be used from outside of kotlinx.coroutines. No compatibility guarantees are provided. It is recommended to report your use-case of internal API to kotlinx.coroutines issue tracker, so stable API could be provided instead
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: type mismatch: inferred type is ([Error type: Cannot infer a lambda parameter type]) -> Unit but FlowCollector<List<StopLine>?> was expected
-app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: AccessibilityDelegateCompat
-app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: AccessibilityNodeInfoCompat
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: AdapterView
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: AdapterView
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: AdapterView
@@ -1436,7 +1433,6 @@ app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolv
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: View
-app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: ViewCompat
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: ViewGroup
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: android
@@ -1455,14 +1451,11 @@ app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolv
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: androidx
-app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: androidx
-app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: arguments
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: bundleOf
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: dagger
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: databinding
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: onDestroyView
-app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: onInitializeAccessibilityNodeInfo
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: onPause
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: onResume
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: onViewCreated
@@ -1475,7 +1468,6 @@ app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolv
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: viewLifecycleOwner
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: viewLifecycleOwner
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: unresolved reference: viewModels
-app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/lines/ScheduleFragment.kt: error: variable expected

@@ -15,7 +15,7 @@
         <!-- No access ("Разреши"), or location switched off in the phone's
              settings ("Включи"; the owner, 9 Nov 2026). -->
         <TextView android:id="@+id/tvNoLocation"
-        android:screenReaderFocusable="true"
+            android:screenReaderFocusable="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Няма достъп до местоположението."
