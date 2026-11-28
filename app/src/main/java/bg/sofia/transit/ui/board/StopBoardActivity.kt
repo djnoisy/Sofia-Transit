@@ -9,6 +9,7 @@ import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import bg.sofia.transit.R
@@ -85,7 +86,7 @@ class StopBoardActivity : AppCompatActivity() {
         // then, is not one chosen (the focus is the stop's name's then).
         binding.tabLayout.post {
             binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-                override fun onTabSelected(tab: TabLayout.Tab) = focusLater(tab.view)
+                override fun onTabSelected(tab: TabLayout.Tab) = focusLater(tab.view) { tab.isSelected }
                 override fun onTabUnselected(tab: TabLayout.Tab) {}
                 override fun onTabReselected(tab: TabLayout.Tab) {}
             })
@@ -101,11 +102,25 @@ class StopBoardActivity : AppCompatActivity() {
                 intent.getStringExtra(EXTRA_ROUTE_ID), intent.getStringExtra(EXTRA_HEADSIGN))
     }
 
-    /** TalkBack's focus to [view], a little later: the window's own first focus, or a tab's page, come and gone. */
-    private fun focusLater(view: View) {
-        view.postDelayed({
-            if (!isFinishing) view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
-        }, FOCUS_DELAY_MS)
+    /** The focus asked for last, not given yet: dropped when another is asked for. */
+    private var pendingFocus: Runnable? = null
+
+    /**
+     * TalkBack's focus to [view], a little later — the window's own first
+     * focus, or a tab's page, come and gone — if [still] then, and the window
+     * in front. The one asked for before, not given yet, dropped: a tab
+     * chosen at once, the stop's name not focused over it (review of
+     * 28 Nov 2026).
+     */
+    private fun focusLater(view: View, still: () -> Boolean = { true }) {
+        pendingFocus?.let { view.removeCallbacks(it); binding.root.removeCallbacks(it) }
+        val give = Runnable {
+            pendingFocus = null
+            if (!isFinishing && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && still())
+                view.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+        }
+        pendingFocus = give
+        binding.root.postDelayed(give, FOCUS_DELAY_MS)
     }
 
     // The favourites, on both tabs (the board's "Обнови" is its own, StopArrivalsFragment).

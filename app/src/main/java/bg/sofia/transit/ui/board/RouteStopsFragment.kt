@@ -76,20 +76,12 @@ class RouteStopsFragment : Fragment() {
         return binding.root
     }
 
-    /** A view made anew (a rotation): the list keeps its own place — not brought to the start stop again. */
-    private var restored = false
-
-    /** The window just opened: TalkBack's focus to the direction, once its list is there. */
-    private var focusDirection = false
 
     override fun onViewCreated(view: View, saved: Bundle?) {
         super.onViewCreated(view, saved)
         listed = null
         drawn = null
-        // Only with stops shown before: else the list's place was used up
-        // on an empty layout, and the start stop is to be brought up still.
-        restored = saved != null && vm.state.value.stops != null
-        focusDirection = saved == null
+
 
         adapter = StopOnRouteAdapter(onOpen = { stop -> openStop(stop) }, onStart = { pos -> vm.startAt(pos) })
         binding.rvStops.layoutManager = LinearLayoutManager(requireContext())
@@ -115,7 +107,6 @@ class RouteStopsFragment : Fragment() {
             binding.tvStopCount.text = ""
             binding.tvStopCount.contentDescription = null
             binding.tvEmpty.visibility = View.GONE
-            restored = false
             if (drawn != null) { drawn = null; adapter.submitList(emptyList(), 0) }
             return
         }
@@ -129,9 +120,11 @@ class RouteStopsFragment : Fragment() {
             // the top — no focus moved (the owner, 27 Nov 2026).
             drawn = stops
             adapter.submitList(stops, state.start)
-            val keepPlace = restored
-            restored = false
-            if (state.start > 0 && !keepPlace) {
+            // Brought to the start stop once for these stops — not again on
+            // a view made anew (a rotation): the list keeps its own place.
+            val first = stops !== vm.broughtUp
+            vm.broughtUp = stops
+            if (state.start > 0 && first) {
                 val rv = binding.rvStops
                 rv.post { (rv.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(state.start, 0) }
             }
@@ -156,8 +149,8 @@ class RouteStopsFragment : Fragment() {
         spinner.setSelection(state.selected, false)
         // On opening, TalkBack's focus to the direction (the owner, 28 Nov
         // 2026) — after the window's own first focus, its title read.
-        if (focusDirection) {
-            focusDirection = false
+        if (!vm.directionFocused) {
+            vm.directionFocused = true
             spinner.postDelayed({
                 if (isResumed) _binding?.spinnerDirection?.performAccessibilityAction(
                     AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
