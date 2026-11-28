@@ -766,18 +766,32 @@ app/src/main/java/bg/sofia/transit/ui/common/LineBadge.kt: error: variable expec
 app/src/main/java/bg/sofia/transit/ui/common/LineBadge.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/common/LineBadge.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onPageSelected' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onRequestSendAccessibilityEvent' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onTabReselected' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onTabSelected' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onTabUnselected' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: AccessibilityDelegateCompat
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: AccessibilityEvent
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: AccessibilityEvent
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: View
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: ViewCompat
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: ViewGroup
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: ViewGroup
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: ViewPager2
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: ViewPager2
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: android
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: android
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: android
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: androidx
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: androidx
 app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: google
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: onRequestSendAccessibilityEvent
 app/src/main/java/bg/sofia/transit/ui/common/SubWindow.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
 app/src/main/java/bg/sofia/transit/ui/common/SubWindow.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
 app/src/main/java/bg/sofia/transit/ui/common/SubWindow.kt: error: unresolved reference: AppCompatActivity
