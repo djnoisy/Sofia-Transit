@@ -637,8 +637,6 @@ app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onCrea
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onOptionsItemSelected' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onPrepareOptionsMenu' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: 'onSupportNavigateUp' overrides nothing
-app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
-app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: ActivityStopBoardBinding
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: ActivityStopBoardBinding
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: AndroidEntryPoint
@@ -662,7 +660,6 @@ app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresol
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: R
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: R
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: R
-app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: TabLayoutMediator
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: Toast
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: Toast
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: android
@@ -678,7 +675,6 @@ app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresol
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: databinding
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: finish
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: finish
-app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: google
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: inject
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: intent
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: intent
@@ -699,7 +695,6 @@ app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresol
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: setContentView
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: setIcon
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: unresolved reference: title
-app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/board/StopBoardActivity.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/common/Keyboard.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
@@ -770,6 +765,19 @@ app/src/main/java/bg/sofia/transit/ui/common/LineBadge.kt: error: unresolved ref
 app/src/main/java/bg/sofia/transit/ui/common/LineBadge.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/common/LineBadge.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/common/LineBadge.kt: error: variable expected
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onPageSelected' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onTabReselected' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onTabSelected' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: 'onTabUnselected' overrides nothing
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: TabLayout
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: ViewPager2
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: ViewPager2
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: androidx
+app/src/main/java/bg/sofia/transit/ui/common/PagerTabs.kt: error: unresolved reference: google
 app/src/main/java/bg/sofia/transit/ui/common/SubWindow.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
 app/src/main/java/bg/sofia/transit/ui/common/SubWindow.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
 app/src/main/java/bg/sofia/transit/ui/common/SubWindow.kt: error: unresolved reference: AppCompatActivity
@@ -1663,8 +1671,6 @@ app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: 'get
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: 'onCreateView' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: 'onDestroyView' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: 'onViewCreated' overrides nothing
-app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
-app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: cannot infer a type for this parameter. Please specify it explicitly.
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: AndroidEntryPoint
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: Bundle
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: Bundle
@@ -1675,7 +1681,6 @@ app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unre
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: FragmentNearbyStopsBinding
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: FragmentStateAdapter
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: LayoutInflater
-app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: TabLayoutMediator
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: View
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: ViewGroup
@@ -1690,11 +1695,9 @@ app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unre
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: childFragmentManager
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: dagger
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: databinding
-app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: google
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: onDestroyView
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: onViewCreated
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: unresolved reference: viewLifecycleOwner
-app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyStopsFragment.kt: error: variable expected
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyTabFragment.kt: error: 'onCreateView' overrides nothing
 app/src/main/java/bg/sofia/transit/ui/nearby/NearbyTabFragment.kt: error: 'onDestroyView' overrides nothing

@@ -8,7 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import bg.sofia.transit.databinding.FragmentNearbyStopsBinding
-import com.google.android.material.tabs.TabLayoutMediator
+import bg.sofia.transit.ui.common.PagerTabs
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -45,9 +45,8 @@ class NearbyStopsFragment : Fragment() {
 
         // "Наблизо", "Любими", "Търсене" (the owner, 26 Nov 2026): their names
         // only, no longer description for TalkBack.
-        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
-            tab.text = TAB_NAMES[position]
-        }.attach()
+        // The tab marked once, when the page is decided (PagerTabs).
+        PagerTabs.attach(binding.tabLayout, binding.viewPager, TAB_NAMES)
     }
 
     override fun onDestroyView() {

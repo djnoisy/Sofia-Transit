@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import bg.sofia.transit.R
 import bg.sofia.transit.databinding.ActivityStopBoardBinding
+import bg.sofia.transit.ui.common.PagerTabs
 import bg.sofia.transit.ui.common.SubWindow
 import bg.sofia.transit.ui.lines.ScheduleFragment
 import bg.sofia.transit.ui.nearby.StopArrivalsFragment
@@ -18,7 +19,6 @@ import bg.sofia.transit.util.FavoriteStop
 import bg.sofia.transit.util.FavoriteStops
 import bg.sofia.transit.util.FileLogger
 import bg.sofia.transit.util.ThemeMode
-import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -65,9 +65,8 @@ class StopBoardActivity : AppCompatActivity() {
         binding.tvStopName.text = "$stopName$code"
 
         binding.viewPager.adapter = Pages(this)
-        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
-            tab.text = if (position == PAGE_BOARD) "Табло с пристигания" else "Разписания"
-        }.attach()
+        // The tab marked once, when the page is decided (PagerTabs).
+        PagerTabs.attach(binding.tabLayout, binding.viewPager, listOf("Табло с пристигания", "Разписания"))
         // Opened on the tab asked for; on recreation, ViewPager2 keeps its own.
         if (savedInstanceState == null) {
             binding.viewPager.setCurrentItem(intent.getIntExtra(EXTRA_PAGE, PAGE_BOARD), false)
