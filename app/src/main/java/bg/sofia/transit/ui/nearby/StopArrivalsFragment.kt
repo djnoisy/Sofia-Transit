@@ -174,16 +174,22 @@ class StopArrivalsFragment : Fragment() {
 
         adapter.submitList(state.arrivals)
 
-        val showEmpty = state.arrivals.isEmpty()
+        // "Няма пристигащи…" only once a load has ended with none — not while
+        // the first one runs, nor before it (the owner, 29 Nov 2026: no word
+        // of loading either, it takes under a second); none could be loaded
+        // yet: said so instead.
+        val message = when {
+            state.loaded && state.arrivals.isEmpty() -> "Няма пристигащи превозни средства в момента"
+            !state.loaded && state.failed -> "Пристиганията не можаха да се заредят."
+            else -> null
+        }
         // Only flip visibility when it actually changes — writing visibility
         // (even to the same value) can emit an accessibility event that makes
         // TalkBack re-evaluate the screen and bounce focus to the top.
-        val desiredEmptyVis = if (showEmpty) View.VISIBLE else View.GONE
+        if (message != null && binding.tvEmpty.text.toString() != message) binding.tvEmpty.text = message
+        val desiredEmptyVis = if (message != null) View.VISIBLE else View.GONE
         if (binding.svEmpty.visibility != desiredEmptyVis) {
             binding.svEmpty.visibility = desiredEmptyVis
-            if (showEmpty) {
-                binding.tvEmpty.text = "Няма пристигащи превозни средства в момента"
-            }
         }
         val desiredListVis = if (state.arrivals.isNotEmpty()) View.VISIBLE else View.GONE
         if (binding.rvArrivals.visibility != desiredListVis) {

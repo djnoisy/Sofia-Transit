@@ -17,9 +17,17 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * The board: the arrivals, whether a load runs, whether one has ended with
+ * arrivals known ([loaded]: before, "none" is not known — the owner,
+ * 29 Nov 2026: "Няма пристигащи…" was shown while loading), and whether
+ * none could be loaded yet ([failed]).
+ */
 data class StopArrivalsState(
     val arrivals: List<ArrivalInfo> = emptyList(),
-    val loading: Boolean = false
+    val loading: Boolean = false,
+    val loaded: Boolean = false,
+    val failed: Boolean = false
 )
 
 @HiltViewModel
@@ -95,11 +103,13 @@ class StopArrivalsViewModel @Inject constructor(
                 }
                 _state.value = StopArrivalsState(
                     arrivals = arrivals,
-                    loading  = false
+                    loading  = false,
+                    loaded   = true
                 )
             } catch (e: Exception) {
                 FileLogger.e(TAG, "Error loading arrivals: ${e.message}", e)
-                _state.value = _state.value.copy(loading = false)
+                // Failed: the arrivals shown before, if any, kept; else said so.
+                _state.value = _state.value.copy(loading = false, failed = !_state.value.loaded)
                 _error.emit("Грешка при зареждане: ${e.message ?: "няма връзка"}")
             }
         }
