@@ -3,7 +3,9 @@ package bg.sofia.transit.ui.common
 import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityEvent
+import android.os.Build
 import android.os.Bundle
+import android.view.accessibility.AccessibilityManager
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -76,8 +78,18 @@ object PagerTabs {
         override fun onRequestSendAccessibilityEvent(host: ViewGroup, child: View, event: AccessibilityEvent): Boolean =
             if (quiet && event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) false
             else old.onRequestSendAccessibilityEvent(host, child, event)
-        /** The one click of a page turned: the pager's scroll event, the new page in it. */
-        fun click(host: View) = host.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SCROLLED)
+        /**
+         * The one click of a page turned: the pager's scroll event, the new
+         * page in it (the pager fills it in) and how far it went ([dx], as
+         * the real ones; review of 4 Dec 2026).
+         */
+        fun click(host: View, dx: Int) {
+            val am = host.context.getSystemService(AccessibilityManager::class.java)
+            if (am?.isEnabled != true) return
+            val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) event.scrollDeltaX = dx
+            host.sendAccessibilityEventUnchecked(event)
+        }
     }
 
     /** Past the last scroll event the throttle (100 ms) may post after the page stops. */
@@ -110,9 +122,13 @@ object PagerTabs {
         val turning = if (rv != null && old != null) QuietWhileTurning(rv, old).also { rv.setAccessibilityDelegateCompat(it) } else null
         var lastState = ViewPager2.SCROLL_STATE_IDLE
         var changed = false
+        var clickedAt = pager.currentItem   // the page of the last click
         val end = Runnable {
             turning?.quiet = false
-            if (changed && rv != null) turning?.click(rv)
+            if (changed && rv != null && pager.currentItem != clickedAt) {
+                turning?.click(rv, (pager.currentItem - clickedAt) * rv.width)
+                clickedAt = pager.currentItem
+            }
             changed = false
         }
         pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
